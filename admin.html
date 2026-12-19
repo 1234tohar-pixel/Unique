@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Dashboard | Unique Visitor Counter</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
+      background: #f4f6fb; color: #172033; font-family: Arial, sans-serif; }
+    main { width: min(100%, 680px); background: white; padding: 32px; border-radius: 20px;
+      box-shadow: 0 12px 40px #17203312; }
+    h1 { margin-top: 0; }
+    input, button { width: 100%; padding: 13px; border-radius: 9px; font-size: 16px; }
+    input { border: 1px solid #d8deea; margin: 10px 0; }
+    button { border: 0; background: #315ee7; color: white; cursor: pointer; font-weight: bold; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; margin-top: 24px; }
+    .stat { background: #f1f4fa; border-radius: 14px; padding: 20px; }
+    .label { color: #64708a; font-size: 14px; }
+    .number { font-size: 38px; font-weight: bold; margin-top: 8px; }
+    #dashboard, #logout { display: none; }
+    #message { color: #b42318; min-height: 22px; }
+    .muted { color: #64708a; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <main>
+    <section id="login">
+      <h1>Admin Dashboard</h1>
+      <p class="muted">Sign in to view your visitor statistics.</p>
+      <form id="login-form">
+        <input id="password" type="password" placeholder="Admin password" required autocomplete="current-password">
+        <button type="submit">Log in</button>
+      </form>
+      <p id="message"></p>
+    </section>
+
+    <section id="dashboard">
+      <h1>Visitor Statistics</h1>
+      <p class="muted">Unique visitors are counted once per browser while its cookie remains saved.</p>
+      <div class="grid">
+        <div class="stat">
+          <div class="label">Total Unique Visitors</div>
+          <div class="number" id="total">—</div>
+        </div>
+        <div class="stat">
+          <div class="label">New Visitors Today (UTC)</div>
+          <div class="number" id="today">—</div>
+        </div>
+      </div>
+      <p class="muted">Note: clearing cookies, using another browser/device, or blocking cookies can result in another count.</p>
+      <button id="logout" type="button">Log out</button>
+    </section>
+  </main>
+  <script>
+    const loginSection = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
+    const message = document.getElementById("message");
+
+    async function loadStats() {
+      const response = await fetch("/api/stats");
+      if (!response.ok) return false;
+      const data = await response.json();
+      document.getElementById("total").textContent = data.totalUniqueVisitors.toLocaleString("en-US");
+      document.getElementById("today").textContent = data.newVisitorsToday.toLocaleString("en-US");
+      loginSection.style.display = "none";
+      dashboard.style.display = "block";
+      document.getElementById("logout").style.display = "block";
+      return true;
+    }
+
+    loadStats();
+
+    document.getElementById("login-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      message.textContent = "";
+      const response = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: document.getElementById("password").value })
+      });
+      if (response.ok) {
+        await loadStats();
+      } else {
+        message.textContent = "Login failed. Please check your password and try again.";
+      }
+    });
+
+    document.getElementById("logout").addEventListener("click", async () => {
+      await fetch("/api/logout", { method: "POST" });
+      window.location.reload();
+    });
+  </script>
+</body>
+</html>
