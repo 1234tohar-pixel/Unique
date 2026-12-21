@@ -1,37 +1,27 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Unique Visitor Counter</title>
+  <title>Welcome</title>
   <style>
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px;
-      background: #f4f6fb; color: #172033; font-family: Arial, sans-serif; }
-    main { width: min(100%, 620px); background: white; padding: 38px; border-radius: 20px;
-      box-shadow: 0 12px 40px #17203312; text-align: center; }
-    h1 { margin: 0 0 12px; font-size: clamp(28px, 5vw, 40px); }
-    p { color: #64708a; line-height: 1.6; }
-    code { display: block; overflow-wrap: anywhere; margin: 22px 0; padding: 16px;
-      background: #f1f4fa; border-radius: 10px; color: #24365b; }
-    a { display: inline-block; padding: 13px 22px; border-radius: 10px; background: #315ee7;
-      color: white; text-decoration: none; font-weight: bold; }
-    small { display: block; margin-top: 24px; color: #8a93a7; }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f7fb;
+      color: #263248;
+      text-align: center;
+      padding: 100px 20px;
+    }
+    h1 {
+      font-size: 38px;
+    }
+    p {
+      font-size: 18px;
+    }
   </style>
 </head>
 <body>
-  <main>
-    <h1>Unique Visitor Counter</h1>
-    <p>Share the tracking link below. Each browser is counted once while its cookie remains saved.</p>
-    <code id="share-link">Loading link…</code>
-    <a id="open-link" href="/visit">Open tracking link</a>
-    <small>Site owner? <a href="/admin" style="padding:0;background:none;color:#315ee7">Open dashboard</a></small>
-  </main>
-  <script>
-    const link = new URL("/visit", window.location.origin).href;
-    document.getElementById("share-link").textContent = link;
-    document.getElementById("open-link").href = link;
-  </script>
+  <h1>Welcome to My Website!</h1>
+  <p>Thank you for visiting. Have a wonderful day!</p>
 </body>
 </html>
-
